@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English</title>
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #FF758C;
+            --primary-pink-dark: #E0526B;
+            --secondary-purple: #8854C0;
+            --secondary-purple-dark: #6C3FB8;
+            --accent-yellow: #FDCB6E;
+            --accent-green: #00C9A7;
+            --success-bg: #E6F9F0;
+            --success-border: #00D26A;
+            --success-text: #006633;
+            --error-bg: #FFEAEA;
+            --error-border: #FF4757;
+            --error-text: #900C3F;
+            --pastel-pink-bg: #FFF0F3;
+            --highlight-pink: #FFC0CB;
+            --card-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+            --button-3d-shadow: 0 5px 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #FF758C, #FF7EB3, #8854C0, #7F7FD5);
+            background-size: 300% 300%;
+            animation: gradientBG 14s ease infinite;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.25) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ctext x='15' y='35' font-size='24'%3E🏠%3C/text%3E%3Ctext x='80' y='45' font-size='24'%3E🏫%3C/text%3E%3Ctext x='35' y='100' font-size='24'%3E⭐%3C/text%3E%3Ctext x='95' y='110' font-size='24'%3E📚%3C/text%3E%3C/svg%3E");
+            color: #2D3436;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* TOP CONTROL BAR */
+        .top-bar {
+            height: 65px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #8854C0, #FF758C);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 3px 0 var(--secondary-purple-dark);
+        }
+
+        .brand-title h1 {
+            font-size: 17px;
+            font-weight: 900;
+            color: #8854C0;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* TIMER & PROGRESS */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFF;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 3px 0 #CBD5E1;
+        }
+
+        .timer-display {
+            font-size: 17px;
+            font-weight: 900;
+            color: #FF758C;
+            min-width: 60px;
+            font-family: monospace;
+        }
+
+        .btn-timer {
+            background: #FDCB6E;
+            border: none;
+            color: #2D3436;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #E17055;
+            transition: all 0.1s;
+            font-size: 12px;
+        }
+
+        .btn-timer:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #E17055;
+        }
+
+        .progress-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFF;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 3px 0 #CBD5E1;
+        }
+
+        .progress-bar-outer {
+            width: 140px;
+            height: 14px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00C9A7, #00D26A);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            font-size: 13px;
+            font-weight: 800;
+            color: #2D3436;
+        }
+
+        .btn-submit-main {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00967D;
+            transition: all 0.15s;
+        }
+
+        .btn-submit-main:hover {
+            background: #00B395;
+        }
+
+        .btn-submit-main:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #00967D;
+        }
+
+        /* TAB NAVIGATION */
+        .tab-bar {
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .tab-btn {
+            background: #FFF;
+            border: 2px solid #E2E8F0;
+            padding: 8px 22px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 14px;
+            color: #636E72;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #CBD5E1;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: #FF758C;
+            color: white;
+            border-color: #FF758C;
+            box-shadow: 0 3px 0 #E0526B;
+        }
+
+        .tab-btn:hover:not(.active) {
+            transform: translateY(-2px);
+            background: #FFF0F3;
+        }
+
+        /* MAIN SPLIT CONTAINER */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 120px);
+            padding: 12px;
+            gap: 16px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* LEFT & RIGHT PANES */
+        .pane {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            border: 3px solid #FFF;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            padding: 26px;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbars */
+        .pane::-webkit-scrollbar {
+            width: 8px;
+        }
+        .pane::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.03);
+            border-radius: 10px;
+        }
+        .pane::-webkit-scrollbar-thumb {
+            background: #FF758C;
+            border-radius: 10px;
+        }
+
+        /* PASSAGE TYPOGRAPHY */
+        .passage-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px dashed #FFD1DC;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .paragraph-card {
+            background: #FFF;
+            border: 2px solid #F0F0F0;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .paragraph-card:hover {
+            border-color: #FFD1DC;
+        }
+
+        .paragraph-tag {
+            display: inline-block;
+            background: #8854C0;
+            color: white;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .paragraph-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #2D3436;
+        }
+
+        /* HIGHLIGHTING */
+        mark.pastel-highlight {
+            background-color: var(--highlight-pink);
+            color: #000;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .evidence-pulse {
+            animation: pulseEvidence 2s infinite alternate;
+            border: 3px solid #FF758C !important;
+            background: #FFF0F3 !important;
+        }
+
+        @keyframes pulseEvidence {
+            0% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0.7); }
+            100% { box-shadow: 0 0 0 15px rgba(255, 117, 140, 0); }
+        }
+
+        /* TRANSLATION BUTTON & BOX */
+        .btn-translate {
+            background: #FFF3BF;
+            border: 2px solid #FAB005;
+            color: #D9480F;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #F59F00;
+            transition: all 0.15s;
+        }
+
+        .btn-translate:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #F59F00;
+        }
+
+        .translation-box {
+            display: none;
+            background: #FFF9DB;
+            border-left: 4px solid #FAB005;
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #495057;
+            font-style: italic;
+        }
+
+        /* GLOSSARY TABLE */
+        .glossary-section {
+            margin-top: 30px;
+            background: #FFF;
+            border-radius: 20px;
+            border: 2px solid #E2E8F0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .glossary-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .glossary-table th {
+            background: #FFF0F3;
+            color: #FF758C;
+            font-weight: 800;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid #FFD1DC;
+        }
+
+        .glossary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #F1F3F5;
+            color: #2D3436;
+        }
+
+        .glossary-table tr:hover td {
+            background: #FAF5FF;
+        }
+
+        /* EXERCISE QUESTION CARDS */
+        .question-card {
+            background: #FFF;
+            border: 2.5px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 0 #E2E8F0;
+            transition: all 0.2s;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .question-number {
+            background: #FF758C;
+            color: white;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 4px 14px;
+            border-radius: 12px;
+            box-shadow: 0 2px 0 #E0526B;
+        }
+
+        .question-type-badge {
+            font-size: 12px;
+            font-weight: 800;
+            color: #8854C0;
+            background: #FAF5FF;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 1px solid #E9D5FF;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        /* MULTIPLE CHOICE OPTIONS */
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mcq-option {
+            background: #FAFAFA;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 0 #E2E8F0;
+        }
+
+        .mcq-option:hover {
+            background: #FFF0F3;
+            border-color: #FF758C;
+            transform: translateY(-2px);
+        }
+
+        .mcq-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.95;
+        }
+
+        .mcq-option.correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success-border) !important;
+            color: var(--success-text) !important;
+            box-shadow: 0 3px 0 var(--success-border) !important;
+        }
+
+        .mcq-option.wrong {
+            background: var(--error-bg) !important;
+            border-color: var(--error-border) !important;
+            color: var(--error-text) !important;
+            box-shadow: 0 3px 0 var(--error-border) !important;
+        }
+
+        .option-prefix {
+            width: 28px;
+            height: 28px;
+            background: white;
+            border: 2px solid #CBD5E1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* EXPLANATION BOX */
+        .explanation-card {
+            display: none;
+            background: #FAF5FF;
+            border: 2px solid #E9D5FF;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            color: #8854C0;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-item {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: #2D3436;
+        }
+
+        .exp-label {
+            font-weight: 800;
+            color: #FF758C;
+        }
+
+        .btn-locate {
+            background: #FF758C;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #E0526B;
+            transition: all 0.15s;
+        }
+
+        .btn-locate:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #E0526B;
+        }
+
+        /* RESULT MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid #FF758C;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes bounceIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #FF758C, #8854C0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 36px;
+            font-weight: 900;
+            box-shadow: 0 8px 0 #6C3FB8;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #2D3436;
+            margin-bottom: 10px;
+        }
+
+        .modal-desc {
+            font-size: 16px;
+            color: #636E72;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn-close-modal {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00967D;
+        }
+
+        /* CONFETTI CANVAS */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- TOP CONTROL BAR -->
+    <div class="top-bar">
+        <div class="brand-header">
+            <div class="brand-avatar">LH</div>
+            <div class="brand-title">
+                <h1>Ms Lê Hằng English</h1>
+            </div>
+        </div>
+
+        <div class="timer-container">
+            <i class="fa-solid fa-clock" style="color: #FF758C;"></i>
+            <span class="timer-display" id="timer-display">25:00</span>
+            <button class="btn-timer" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+        </div>
+
+        <div class="progress-box">
+            <i class="fa-solid fa-bullseye" style="color: #00C9A7;"></i>
+            <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="progress-bar-inner"></div>
+            </div>
+            <span class="progress-text" id="progress-text">0/10 (0%)</span>
+        </div>
+
+        <button class="btn-submit-main" onclick="submitTest()">NỘP BÀI</button>
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(1)" id="tab-btn-1">
+            <i class="fa-solid fa-house"></i> Passage A: Tim's Apartment
+        </button>
+        <button class="tab-btn" onclick="switchTab(2)" id="tab-btn-2">
+            <i class="fa-solid fa-user-graduate"></i> Passage B: Daisy's Story
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT SPLIT SCREEN -->
+    <div class="main-container">
+
+        <!-- ==================== PASSAGE A CONTENT ==================== -->
+        <div class="pane passage-pane" id="passage-pane-1">
+            <div class="passage-title">
+                <i class="fa-solid fa-book-open"></i> Passage A: Tim's Apartment
+            </div>
+
+            <div class="paragraph-card" id="pa-para-1">
+                <span class="paragraph-tag">Full Paragraph</span>
+                <p class="paragraph-text">
+                    Hello. My name is Tim. I live in an apartment in Ho Chi Minh City with my parents. It is small but comfortable. There is a kitchen, a bathroom, a living room, and two bedrooms in my apartment. There isn’t a dining room but there is a dining table in the kitchen. We usually have our meals there. There is a sofa, two armchairs, and a TV in the living room. My parents’ bedroom has a big bed. My bedroom is next to my parents’ bedroom. There is a desk in my bedroom. I often put my school bag and school things on it. My bedroom is small, but I love it very much.
+                </p>
+                <button class="btn-translate" onclick="toggleTranslation('trans-pa-1')">
+                    <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+                </button>
+                <div class="translation-box" id="trans-pa-1">
+                    Xin chào. Tên tôi là Tim. Tôi sống trong một căn hộ ở Thành phố Hồ Chí Minh cùng với bố mẹ. Nó nhỏ nhưng thoải mái. Có một phòng bếp, một phòng tắm, một phòng khách và hai phòng ngủ trong căn hộ của tôi. Không có phòng ăn nhưng có một chiếc bàn ăn ở trong bếp. Chúng tôi thường ăn tối/dùng bữa ở đó. Có một chiếc ghế sofa, hai chiếc ghế bành và một chiếc TV trong phòng khách. Phòng ngủ của bố mẹ tôi có một chiếc giường lớn. Phòng ngủ của tôi nằm ngay cạnh phòng ngủ của bố mẹ. Có một chiếc bàn học trong phòng ngủ của tôi. Tôi thường để cặp sách và đồ dùng học tập lên đó. Phòng ngủ của tôi nhỏ, nhưng tôi rất yêu thích nó.
+                </div>
+            </div>
+
+            <!-- GLOSSARY TABLE PASSAGE A -->
+            <div class="glossary-section">
+                <div class="glossary-title">
+                    <i class="fa-solid fa-spell-check"></i> Vocabulary Glossary (Passage A)
+                </div>
+                <table class="glossary-table">
+                    <thead>
+                        <tr>
+                            <th>Từ vựng</th>
+                            <th>Loại từ</th>
+                            <th>Nghĩa tiếng Việt</th>
+                            <th>Từ đồng nghĩa / Ngữ cảnh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Apartment</strong></td><td>n</td><td>Căn hộ</td><td>Flat, residential unit</td></tr>
+                        <tr><td><strong>Comfortable</strong></td><td>adj</td><td>Thoải mái, dễ chịu</td><td>Cozy, pleasant</td></tr>
+                        <tr><td><strong>Dining table</strong></td><td>n</td><td>Bàn ăn</td><td>Dinner table</td></tr>
+                        <tr><td><strong>Armchair</strong></td><td>n</td><td>Ghế bành</td><td>Cushioned chair</td></tr>
+                        <tr><td><strong>School bag</strong></td><td>n</td><td>Cặp sách</td><td>Backpack, satchel</td></tr>
+                        <tr><td><strong>School things</strong></td><td>n</td><td>Đồ dùng học tập</td><td>Stationery, school supplies</td></tr>
+                        <tr><td><strong>Next to</strong></td><td>prep</td><td>Bên cạnh</td><td>Beside, adjacent to</td></tr>
+                        <tr><td><strong>Have meals</strong></td><td>v phr</td><td>Dùng bữa / Ăn cơm</td><td>Eat, dine</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== EXERCISES A CONTENT ==================== -->
+        <div class="pane exercise-pane" id="exercise-pane-1">
+            <div class="passage-title" style="color: #FF758C;">
+                <i class="fa-solid fa-pen-to-square"></i> Questions 1 - 5 (Passage A)
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-card" id="qcard-1">
+                <div class="question-header">
+                    <span class="question-number">Question 1</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Where does Tim live?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(1, 'A', 'pa-para-1')">
+                        <span class="option-prefix">A</span> He lives in an apartment in Ho Chi Minh City.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(1, 'B', 'pa-para-1')">
+                        <span class="option-prefix">B</span> He lives in a townhouse in Ho Chi Minh City.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(1, 'C', 'pa-para-1')">
+                        <span class="option-prefix">C</span> He lives in a villa in Ho Chi Minh City.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-1"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card" id="qcard-2">
+                <div class="question-header">
+                    <span class="question-number">Question 2</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Who does he live with?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(2, 'A', 'pa-para-1')">
+                        <span class="option-prefix">A</span> He lives with his friends.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(2, 'B', 'pa-para-1')">
+                        <span class="option-prefix">B</span> He lives with his aunt.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(2, 'C', 'pa-para-1')">
+                        <span class="option-prefix">C</span> He lives with his parents.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-2"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card" id="qcard-3">
+                <div class="question-header">
+                    <span class="question-number">Question 3</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Is there any dining room in his apartment?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(3, 'A', 'pa-para-1')">
+                        <span class="option-prefix">A</span> No, there isn’t. However, there is a dining table in the bedroom.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(3, 'B', 'pa-para-1')">
+                        <span class="option-prefix">B</span> No, there isn’t. However, there is a dining table in the kitchen.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(3, 'C', 'pa-para-1')">
+                        <span class="option-prefix">C</span> No, there isn’t. However, there is a dining table in the living room.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-3"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card" id="qcard-4">
+                <div class="question-header">
+                    <span class="question-number">Question 4</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Where does he often put his school bag and school things?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(4, 'A', 'pa-para-1')">
+                        <span class="option-prefix">A</span> He often puts them on the bed.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(4, 'B', 'pa-para-1')">
+                        <span class="option-prefix">B</span> He often puts them on the desk.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(4, 'C', 'pa-para-1')">
+                        <span class="option-prefix">C</span> He often puts them on the shelf.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-4"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card" id="qcard-5">
+                <div class="question-header">
+                    <span class="question-number">Question 5</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Is his bedroom big?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(5, 'A', 'pa-para-1')">
+                        <span class="option-prefix">A</span> Yes, it is.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(5, 'B', 'pa-para-1')">
+                        <span class="option-prefix">B</span> No, it isn’t. It’s very big.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(5, 'C', 'pa-para-1')">
+                        <span class="option-prefix">C</span> No, it isn’t. It’s small.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-5"></div>
+            </div>
+        </div>
+
+        <!-- ==================== PASSAGE B CONTENT ==================== -->
+        <div class="pane passage-pane" id="passage-pane-2" style="display: none;">
+            <div class="passage-title">
+                <i class="fa-solid fa-book-open"></i> Passage B: Daisy's Story
+            </div>
+
+            <div class="paragraph-card" id="pb-para-1">
+                <span class="paragraph-tag">Paragraph 1</span>
+                <p class="paragraph-text">
+                    There is a newcomer in our class. Her name is Daisy. She is tall with curly, blonde hair. She has big blue eyes. I like her charming smile very much.
+                </p>
+                <button class="btn-translate" onclick="toggleTranslation('trans-pb-1')">
+                    <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+                </button>
+                <div class="translation-box" id="trans-pb-1">
+                    Có một học sinh mới chuyển đến lớp chúng tôi. Tên cô ấy là Daisy. Cô ấy cao với mái tóc xoăn màu vàng hoe. Cô ấy có đôi mắt to màu xanh lam. Tôi rất thích nụ cười duyên dáng của cô ấy.
+                </div>
+            </div>
+
+            <div class="paragraph-card" id="pb-para-2">
+                <span class="paragraph-tag">Paragraph 2</span>
+                <p class="paragraph-text">
+                    Although she is a newcomer, she makes friends with other students easily because she is friendly, easy-going, and sociable. Most of the classmates like her. During the lessons, Daisy rarely talks when the teacher explains something. In class, she is hard-working and does all exercises. When we work in groups, she is energetic, helpful and active. She always makes everything exciting.
+                </p>
+                <button class="btn-translate" onclick="toggleTranslation('trans-pb-2')">
+                    <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+                </button>
+                <div class="translation-box" id="trans-pb-2">
+                    Mặc dù là học sinh mới, cô ấy kết bạn với các bạn học sinh khác rất dễ dàng vì cô ấy thân thiện, dễ tính và hòa đồng. Hầu hết các bạn trong lớp đều thích cô ấy. Trong giờ học, Daisy hiếm khi nói chuyện khi giáo viên đang giảng bài. Trong lớp, cô ấy chăm chỉ và làm tất cả các bài tập. Khi chúng tôi làm việc nhóm, cô ấy năng động, hay giúp đỡ và tích cực. Cô ấy luôn làm cho mọi thứ trở nên thú vị.
+                </div>
+            </div>
+
+            <div class="paragraph-card" id="pb-para-3">
+                <span class="paragraph-tag">Paragraph 3</span>
+                <p class="paragraph-text">
+                    Daisy’s house is far away from school, so she stays in the campus. After class, she takes part in a sports club of the school. She is sporty and can play volleyball well.
+                </p>
+                <button class="btn-translate" onclick="toggleTranslation('trans-pb-3')">
+                    <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+                </button>
+                <div class="translation-box" id="trans-pb-3">
+                    Nhà của Daisy ở xa trường, vì vậy cô ấy ở trong ký túc xá/khuôn viên trường. Sau giờ học, cô ấy tham gia một câu lạc bộ thể thao của trường. Cô ấy yêu thích thể thao và có thể chơi bóng chuyền rất giỏi.
+                </div>
+            </div>
+
+            <div class="paragraph-card" id="pb-para-4">
+                <span class="paragraph-tag">Paragraph 4</span>
+                <p class="paragraph-text">
+                    She enjoys reading books, going out with friends, listening to music, and hiking. She tells me she would like to become a tour guide and she also wants to travel to many other places in the world.
+                </p>
+                <button class="btn-translate" onclick="toggleTranslation('trans-pb-4')">
+                    <i class="fa-solid fa-language"></i> Mở dịch đoạn này 🌟
+                </button>
+                <div class="translation-box" id="trans-pb-4">
+                    Cô ấy thích đọc sách, đi chơi với bạn bè, nghe nhạc và đi bộ đường dài. Cô ấy nói với tôi rằng cô ấy muốn trở thành một hướng dẫn viên du lịch và cô ấy cũng muốn đi du lịch đến nhiều nơi khác trên thế giới.
+                </div>
+            </div>
+
+            <!-- GLOSSARY TABLE PASSAGE B -->
+            <div class="glossary-section">
+                <div class="glossary-title">
+                    <i class="fa-solid fa-spell-check"></i> Vocabulary Glossary (Passage B)
+                </div>
+                <table class="glossary-table">
+                    <thead>
+                        <tr>
+                            <th>Từ vựng</th>
+                            <th>Loại từ</th>
+                            <th>Nghĩa tiếng Việt</th>
+                            <th>Từ đồng nghĩa / Ngữ cảnh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Newcomer</strong></td><td>n</td><td>Học sinh mới / Người mới</td><td>Novice, new student</td></tr>
+                        <tr><td><strong>Curly</strong></td><td>adj</td><td>Tóc xoăn</td><td>Wavy, looped</td></tr>
+                        <tr><td><strong>Blonde</strong></td><td>adj</td><td>Màu vàng hoe (tóc)</td><td>Fair-haired, flaxen</td></tr>
+                        <tr><td><strong>Charming</strong></td><td>adj</td><td>Duyên dáng, cuốn hút</td><td>Attractive, enchanting</td></tr>
+                        <tr><td><strong>Easy-going</strong></td><td>adj</td><td>Dễ tính, thoải mái</td><td>Relaxed, laid-back</td></tr>
+                        <tr><td><strong>Sociable</strong></td><td>adj</td><td>Hòa đồng, cởi mở</td><td>Outgoing, friendly, gregarious</td></tr>
+                        <tr><td><strong>Energetic</strong></td><td>adj</td><td>Năng động, tràn đầy năng lượng</td><td>Lively, active, dynamic</td></tr>
+                        <tr><td><strong>Helpful</strong></td><td>adj</td><td>Hay giúp đỡ người khác</td><td>Supportive, obliging</td></tr>
+                        <tr><td><strong>Rarely</strong></td><td>adv</td><td>Hiếm khi</td><td>Seldom, infrequently</td></tr>
+                        <tr><td><strong>Campus</strong></td><td>n</td><td>Khuôn viên trường / Ký túc xá</td><td>School grounds, dormitory</td></tr>
+                        <tr><td><strong>Sporty</strong></td><td>adj</td><td>Yêu thích thể thao</td><td>Athletic</td></tr>
+                        <tr><td><strong>Tour guide</strong></td><td>n</td><td>Hướng dẫn viên du lịch</td><td>Travel guide</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== EXERCISES B CONTENT ==================== -->
+        <div class="pane exercise-pane" id="exercise-pane-2" style="display: none;">
+            <div class="passage-title" style="color: #FF758C;">
+                <i class="fa-solid fa-pen-to-square"></i> Questions 1 - 5 (Passage B)
+            </div>
+
+            <!-- Q6 (B1) -->
+            <div class="question-card" id="qcard-6">
+                <div class="question-header">
+                    <span class="question-number">Question 1 (B)</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    What is Daisy’s appearance?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(6, 'A', 'pb-para-1')">
+                        <span class="option-prefix">A</span> She is tall with straight blonde hair.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(6, 'B', 'pb-para-1')">
+                        <span class="option-prefix">B</span> She is tall and she has blue eyes.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(6, 'C', 'pb-para-1')">
+                        <span class="option-prefix">C</span> She is short with curly blonde hair.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(6, 'D', 'pb-para-1')">
+                        <span class="option-prefix">D</span> She is short and she has brown eyes.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-6"></div>
+            </div>
+
+            <!-- Q7 (B2) -->
+            <div class="question-card" id="qcard-7">
+                <div class="question-header">
+                    <span class="question-number">Question 2 (B)</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Why does she make friends with other students easily?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(7, 'A', 'pb-para-2')">
+                        <span class="option-prefix">A</span> Because she is talkative.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(7, 'B', 'pb-para-2')">
+                        <span class="option-prefix">B</span> Because she is funny and clever.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(7, 'C', 'pb-para-2')">
+                        <span class="option-prefix">C</span> Because she is unfriendly and shy.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(7, 'D', 'pb-para-2')">
+                        <span class="option-prefix">D</span> Because she is friendly, easy-going, and sociable.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-7"></div>
+            </div>
+
+            <!-- Q8 (B3) -->
+            <div class="question-card" id="qcard-8">
+                <div class="question-header">
+                    <span class="question-number">Question 3 (B)</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    When working in groups, Daisy _______.
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(8, 'A', 'pb-para-2')">
+                        <span class="option-prefix">A</span> is hard-working and does all exercises
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(8, 'B', 'pb-para-2')">
+                        <span class="option-prefix">B</span> does all exercises and makes everything exciting
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(8, 'C', 'pb-para-2')">
+                        <span class="option-prefix">C</span> is energetic, helpful and active
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(8, 'D', 'pb-para-2')">
+                        <span class="option-prefix">D</span> is helpful but she rarely talks
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-8"></div>
+            </div>
+
+            <!-- Q9 (B4) -->
+            <div class="question-card" id="qcard-9">
+                <div class="question-header">
+                    <span class="question-number">Question 4 (B)</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Daisy is not interested in _______.
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(9, 'A', 'pb-para-4')">
+                        <span class="option-prefix">A</span> playing football
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(9, 'B', 'pb-para-4')">
+                        <span class="option-prefix">B</span> listening to music
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(9, 'C', 'pb-para-4')">
+                        <span class="option-prefix">C</span> reading books
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(9, 'D', 'pb-para-4')">
+                        <span class="option-prefix">D</span> going out with friends
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-9"></div>
+            </div>
+
+            <!-- Q10 (B5) -->
+            <div class="question-card" id="qcard-10">
+                <div class="question-header">
+                    <span class="question-number">Question 5 (B)</span>
+                    <span class="question-type-badge">Multiple Choice</span>
+                </div>
+                <div class="question-text">
+                    Which of the following statements is NOT true about Daisy?
+                </div>
+                <div class="mcq-options">
+                    <div class="mcq-option" onclick="checkMCQ(10, 'A', 'pb-para-2')">
+                        <span class="option-prefix">A</span> During the lessons, she talks when the teacher explains something.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(10, 'B', 'pb-para-3')">
+                        <span class="option-prefix">B</span> She joins the school sports club after class.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(10, 'C', 'pb-para-3')">
+                        <span class="option-prefix">C</span> She stays in the campus because her house is far away from school.
+                    </div>
+                    <div class="mcq-option" onclick="checkMCQ(10, 'D', 'pb-para-4')">
+                        <span class="option-prefix">D</span> She wants to become a tour guide and travel to many places.
+                    </div>
+                </div>
+                <div class="explanation-card" id="exp-10"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SUBMISSION RESULT MODAL -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <div class="score-circle" id="modal-score">0/10</div>
+            <div class="modal-title" id="modal-title-text">KẾT QUẢ BÀI THI</div>
+            <div class="modal-desc" id="modal-desc-text">Bạn đã hoàn thành bài thi. Hãy kiểm tra các đáp án chi tiết nhé!</div>
+            <button class="btn-close-modal" onclick="closeModal()">ĐÓNG & XEM LẠI</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CORE LOGIC -->
+    <script>
+        // DATA MASTER EXPLANATIONS
+        const EXPLANATIONS = {
+            1: {
+                correct: 'A',
+                quote: 'I live in an apartment in Ho Chi Minh City with my parents.',
+                trans: 'Tôi sống trong một căn hộ ở Thành phố Hồ Chí Minh cùng với bố mẹ.',
+                synonyms: 'apartment = căn hộ | Loại B (townhouse) và C (villa)'
+            },
+            2: {
+                correct: 'C',
+                quote: 'I live in an apartment in Ho Chi Minh City with my parents.',
+                trans: 'Tôi sống trong một căn hộ ở Thành phố Hồ Chí Minh cùng với bố mẹ.',
+                synonyms: 'live with my parents = sống cùng bố mẹ | Loại A (friends) và B (aunt)'
+            },
+            3: {
+                correct: 'B',
+                quote: 'There isn’t a dining room but there is a dining table in the kitchen.',
+                trans: 'Không có phòng ăn nhưng có một chiếc bàn ăn ở trong bếp.',
+                synonyms: 'dining table in the kitchen = bàn ăn trong nhà bếp | Loại A (bedroom) và C (living room)'
+            },
+            4: {
+                correct: 'B',
+                quote: 'There is a desk in my bedroom. I often put my school bag and school things on it.',
+                trans: 'Có một chiếc bàn học trong phòng ngủ... Tôi thường để cặp sách và đồ dùng học tập lên đó (on the desk).',
+                synonyms: 'on it = on the desk | Loại A (on the bed) và C (on the shelf)'
+            },
+            5: {
+                correct: 'C',
+                quote: 'My bedroom is small, but I love it very much.',
+                trans: 'Phòng ngủ của tôi nhỏ, nhưng tôi rất yêu thích nó.',
+                synonyms: 'small = nhỏ -> Is his bedroom big? -> No, it isn’t. It’s small.'
+            },
+            6: {
+                correct: 'B',
+                quote: 'She is tall with curly, blonde hair. She has big blue eyes.',
+                trans: 'Cô ấy cao với mái tóc xoăn màu vàng. Cô ấy có đôi mắt to màu xanh lam.',
+                synonyms: 'tall & blue eyes = cao và có mắt màu xanh lam | Loại A (straight hair), C (short), D (brown eyes)'
+            },
+            7: {
+                correct: 'D',
+                quote: '...she makes friends with other students easily because she is friendly, easy-going, and sociable.',
+                trans: '...cô ấy kết bạn với các bạn học sinh khác một cách dễ dàng vì cô ấy thân thiện, dễ tính và hòa đồng.',
+                synonyms: 'because she is friendly, easy-going, and sociable = Khớp 100% với phương án D'
+            },
+            8: {
+                correct: 'C',
+                quote: 'When we work in groups, she is energetic, helpful and active.',
+                trans: 'Khi chúng tôi làm việc nhóm, cô ấy rất năng động, hay giúp đỡ và tích cực.',
+                synonyms: 'work in groups = làm việc nhóm | Khớp 100% với phương án C'
+            },
+            9: {
+                correct: 'A',
+                quote: 'She enjoys reading books, going out with friends, listening to music, and hiking... can play volleyball well.',
+                trans: 'Cô ấy thích đọc sách, đi chơi với bạn bè, nghe nhạc và đi bộ đường dài... chơi bóng chuyền giỏi.',
+                synonyms: 'football = KHÔNG được đề cập (không nằm trong danh sách sở thích) -> Chọn A'
+            },
+            10: {
+                correct: 'A',
+                quote: 'During the lessons, Daisy rarely talks when the teacher explains something.',
+                trans: 'Trong giờ học, Daisy HIẾM KHI nói chuyện khi giáo viên đang giảng bài.',
+                synonyms: 'rarely talks (hiếm khi nói) KHÁC với talks (nói chuyện) -> A là câu NOT TRUE (Không đúng)'
+            }
+        };
+
+        let userScores = {};
+        const totalQuestions = 10;
+        let timerSeconds = 25 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // WEB AUDIO SOUND EFFECTS API
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    [523.25, 659.25, 783.99].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.12, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.2);
+                    });
+                } else {
+                    [320, 260, 200].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.1);
+                        osc.stop(now + i * 0.1 + 0.25);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // TIMER LOGIC
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!isTimerRunning) {
+                isTimerRunning = true;
+                btn.innerText = 'TẠM DỪNG TÍNH GIỜ';
+                btn.style.background = '#FF758C';
+                btn.style.color = 'white';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        alert("⏰ Đã hết giờ làm bài! Bạn vẫn có thể tiếp tục làm, nhưng nhớ trong phòng thi thật, bạn chỉ nên làm bài này trong 20-25 phút thôi nhé.");
+                    }
+                }, 1000);
+            } else {
+                isTimerRunning = false;
+                clearInterval(timerInterval);
+                btn.innerText = 'TIẾP TỤC TÍNH GIỜ';
+                btn.style.background = '#FDCB6E';
+                btn.style.color = '#2D3436';
+            }
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const s = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        // TAB SWITCHING
+        function switchTab(tabIndex) {
+            for (let i = 1; i <= 2; i++) {
+                document.getElementById(`passage-pane-${i}`).style.display = i === tabIndex ? 'block' : 'none';
+                document.getElementById(`exercise-pane-${i}`).style.display = i === tabIndex ? 'block' : 'none';
+                document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === tabIndex);
+            }
+        }
+
+        // TRANSLATION TOGGLE
+        function toggleTranslation(id) {
+            const box = document.getElementById(id);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // TEXT HIGHLIGHTER ON MOUSE SELECTION
+        document.addEventListener('mouseup', function () {
+            const selection = window.getSelection();
+            if (!selection.isCollapsed && selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const container = range.commonAncestorContainer;
+                const isPassage = container.nodeType === 3 
+                    ? container.parentNode.closest('.passage-pane')
+                    : container.closest('.passage-pane');
+
+                if (isPassage) {
+                    const mark = document.createElement('mark');
+                    mark.className = 'pastel-highlight';
+                    try {
+                        range.surroundContents(mark);
+                        selection.removeAllRanges();
+                    } catch (e) {}
+                }
+            }
+        });
+
+        // LOCATE EVIDENCE IN PASSAGE
+        function locateEvidence(paragraphId) {
+            const element = document.getElementById(paragraphId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.classList.add('evidence-pulse');
+                setTimeout(() => {
+                    element.classList.remove('evidence-pulse');
+                }, 3000);
+            }
+        }
+
+        // UPDATE PROGRESS BAR
+        function updateProgress() {
+            const answeredCount = Object.keys(userScores).length;
+            const percent = Math.round((answeredCount / totalQuestions) * 100);
+            document.getElementById('progress-bar-inner').style.width = percent + '%';
+            document.getElementById('progress-text').innerText = `${answeredCount}/${totalQuestions} (${percent}%)`;
+        }
+
+        // SHOW DETAILED EXPLANATION BOX
+        function renderExplanation(qNum, isCorrect, paragraphId) {
+            const expData = EXPLANATIONS[qNum];
+            const expCard = document.getElementById(`exp-${qNum}`);
+            expCard.style.display = 'block';
+            expCard.innerHTML = `
+                <div class="explanation-title">
+                    <i class="fa-solid fa-circle-info"></i> PHẦN GIẢI THÍCH CHI TIẾT
+                </div>
+                <div class="exp-item"><span class="exp-label">1. ĐÁP ÁN:</span> <strong>${expData.correct}</strong></div>
+                <div class="exp-item"><span class="exp-label">2. ĐOẠN CHỨA ĐÁP ÁN:</span> <em>"${expData.quote}"</em></div>
+                <div class="exp-item"><span class="exp-label">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> ${expData.trans}</div>
+                <div class="exp-item"><span class="exp-label">4. PHÂN TÍCH & TỪ ĐỒNG NGHĨA:</span> ${expData.synonyms}</div>
+                <button class="btn-locate" onclick="locateEvidence('${paragraphId}')">
+                    <i class="fa-solid fa-location-crosshairs"></i> 📍 Vị trí dẫn chứng
+                </button>
+            `;
+        }
+
+        // QUESTION TYPES HANDLER (Multiple Choice - SINGLE CHOICE ALLOWED)
+        function checkMCQ(qNum, selectedOption, paragraphId) {
+            const card = document.getElementById(`qcard-${qNum}`);
+            // Check if already answered
+            if (userScores[qNum] !== undefined) return;
+
+            const expData = EXPLANATIONS[qNum];
+            const isCorrect = selectedOption === expData.correct;
+            const options = card.querySelectorAll('.mcq-option');
+
+            options.forEach((opt, idx) => {
+                const optLetter = String.fromCharCode(65 + idx);
+                opt.classList.add('disabled');
+                opt.style.pointerEvents = 'none'; // Lock further clicks
+                if (optLetter === expData.correct) {
+                    opt.classList.add('correct');
+                } else if (optLetter === selectedOption && !isCorrect) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            playSound(isCorrect ? 'correct' : 'wrong');
+            userScores[qNum] = isCorrect;
+            updateProgress();
+            renderExplanation(qNum, isCorrect, paragraphId);
+        }
+
+        // SUBMIT & CONFETTI
+        function submitTest() {
+            let correctCount = 0;
+            for (let q in userScores) {
+                if (userScores[q] === true) correctCount++;
+            }
+
+            document.getElementById('modal-score').innerText = `${correctCount}/${totalQuestions}`;
+            let title = "CỐ LÊN NHÉ! 💪";
+            let desc = "Hãy kiểm tra lại kỹ các phần giải thích chi tiết để rút kinh nghiệm cho các bài test tiếp theo nhé!";
+
+            if (correctCount === totalQuestions) {
+                title = "🏆 THIÊN TÀI READING 10/10!";
+                desc = "Xuất sắc tuyệt đối! Bạn đã trả lời đúng 100% tất cả các câu hỏi!";
+                triggerConfetti();
+            } else if (correctCount >= 7) {
+                title = "🌟 LÀM TỐT LẮM!";
+                desc = "Kết quả rất ấn tượng! Luyện tập thêm một chút nữa là đạt điểm tối đa rồi.";
+                triggerConfetti();
+            }
+
+            document.getElementById('modal-title-text').innerText = title;
+            document.getElementById('modal-desc-text').innerText = desc;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        // CONFETTI EFFECT
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#FF758C', '#8854C0', '#FDCB6E', '#00C9A7', '#00D26A'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (particles.some(p => p.y < canvas.height)) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
